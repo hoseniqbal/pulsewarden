@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       PulseWarden: Store Health Alerts for WooCommerce
- * Plugin URI:        https://github.com/hoseniqbal/pulsewarden
+ * Plugin URI:        https://wardenplugins.com/plugins/pulsewarden/
  * Description:       Emails you when orders stop, payments start failing, checkout throws errors or scheduled tasks get stuck, and again when things are back to normal.
  * Version:           1.0.0
  * Requires at least: 6.2
