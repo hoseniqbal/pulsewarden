@@ -32,7 +32,7 @@ PulseWarden watches the things that actually make you money and sends one clear 
 
 = Privacy =
 
-PulseWarden keeps only order numbers and times, plus short error codes. No customer details. It makes no external requests; alerts are sent with your site's own email.
+PulseWarden keeps only order numbers and times, plus short error codes. No customer details. It makes no requests to any outside service. Alert emails go only to the address you choose in the settings (the site admin email by default), sent with your site's own email setup. Nothing is sent to any other service.
 
 == Installation ==
 
@@ -56,7 +56,7 @@ WordPress cron runs when someone visits the site. On quiet sites ask your host t
 
 = Does it send data anywhere? =
 
-No.
+It makes no requests to any outside service. The only thing that leaves your site is the alert email, which goes to the address you choose in the settings (the site admin email by default) through your site's own email setup. It contains the alert and a link back to your dashboard, no customer details.
 
 == Screenshots ==
 
