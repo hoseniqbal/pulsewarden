@@ -4,7 +4,7 @@ Tags: woocommerce, monitoring, alerts, orders, checkout
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,10 @@ WordPress cron runs when someone visits the site. On quiet sites ask your host t
 
 It makes no requests to any outside service. The only thing that leaves your site is the alert email, which goes to the address you choose in the settings (the site admin email by default) through your site's own email setup. It contains the alert and a link back to your dashboard, no customer details.
 
+= Is there a Pro version? =
+
+Yes. PulseWarden Pro is a separate add-on: instant alerts on Slack, Discord, Telegram or a webhook, a log of plugin, theme and WordPress changes, the changes from the 6 hours before every alert, and a weekly health report. Everything in the free plugin stays free with no limits. See the Pro tab in PulseWarden or https://wardenplugins.com/plugins/pulsewarden/
+
 == Screenshots ==
 
 1. Overview with the health checks.
@@ -66,10 +70,16 @@ It makes no requests to any outside service. The only thing that leaves your sit
 
 == Changelog ==
 
+= 1.0.1 =
+* New Pro page with plans and prices.
+
 = 1.0.0 =
 * First release: order heartbeat, failed payment alerts, checkout error alerts, stuck task alerts, alert history and dashboard.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+New Pro page. No changes to the health checks.
 
 = 1.0.0 =
 First release.

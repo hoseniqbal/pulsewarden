@@ -663,3 +663,9 @@
 	.pulsewarden .pw-checks li > .pulsewarden-tag { grid-column: 2; justify-self: start; }
 }
 .pulsewarden .pulsewarden-table td:nth-child(2) { white-space: nowrap; }
+.pulsewarden .ow-sale { margin-bottom: 28px; }
+.pulsewarden .pw-pro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.pulsewarden .pw-pro-card { padding: 16px 18px; border: 1px solid var(--ow-line); border-radius: 12px; background: var(--ow-soft); }
+.pulsewarden .pw-pro-card h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; color: var(--ow-ink); }
+.pulsewarden .pw-pro-card p { margin: 0; font-size: 16px; color: var(--ow-text); }
+@media (max-width: 960px) { .pulsewarden .pw-pro-grid { grid-template-columns: 1fr; } }

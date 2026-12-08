@@ -639,45 +639,131 @@ class PulseWarden_Admin {
 		exit;
 	}
 	/**
-	 * Pro page: what the add-on adds. Shows "Coming soon" until a store link is set.
+	 * Where to buy PulseWarden Pro.
 	 *
-	 * @return void
+	 * @return string
 	 */
-	private static function render_pro() {
-		$points = array(
-			__( 'Instant alerts on Slack, Discord, Telegram or any webhook', 'pulsewarden' ),
-			__( 'A log of plugin, theme and WordPress updates and activations', 'pulsewarden' ),
-			__( 'Every alert lists the changes from the 6 hours before', 'pulsewarden' ),
-			__( 'Weekly store health report against the week before', 'pulsewarden' ),
-		);
+	public static function pro_url() {
 		/**
 		 * Where to buy PulseWarden Pro. Empty shows "Coming soon".
 		 *
 		 * @param string $url URL.
 		 */
-		$buy = (string) apply_filters( 'pulsewarden_pro_url', '' );
+		return (string) apply_filters( 'pulsewarden_pro_url', 'https://checkout.freemius.com/plugin/46399/plan/81786/' );
+	}
+
+	/**
+	 * Pro features.
+	 *
+	 * @return array
+	 */
+	private static function pro_features() {
+		return array(
+			array(
+				'title' => __( 'Alerts on your phone', 'pulsewarden' ),
+				'text'  => __( 'Instant alerts on Slack, Discord, Telegram or any webhook, so you hear about a problem within minutes.', 'pulsewarden' ),
+			),
+			array(
+				'title' => __( 'Change log', 'pulsewarden' ),
+				'text'  => __( 'A record of plugin, theme and WordPress updates and activations, with the time and the person.', 'pulsewarden' ),
+			),
+			array(
+				'title' => __( 'What changed before', 'pulsewarden' ),
+				'text'  => __( 'Every alert lists the changes made in the 6 hours before, so you can find the cause fast.', 'pulsewarden' ),
+			),
+			array(
+				'title' => __( 'Weekly health report', 'pulsewarden' ),
+				'text'  => __( 'One email a week comparing orders, failed payments and errors with the week before.', 'pulsewarden' ),
+			),
+		);
+	}
+
+	/**
+	 * Pro plans.
+	 *
+	 * @return array
+	 */
+	private static function pro_plans() {
+		return array(
+			1  => array(
+				'name'  => __( 'Single store', 'pulsewarden' ),
+				'for'   => __( 'For one shop', 'pulsewarden' ),
+				'price' => 49,
+			),
+			5  => array(
+				'name'  => __( '5 stores', 'pulsewarden' ),
+				'for'   => __( 'For growing brands', 'pulsewarden' ),
+				'price' => 189,
+			),
+			25 => array(
+				'name'  => __( '25 stores', 'pulsewarden' ),
+				'for'   => __( 'For agencies', 'pulsewarden' ),
+				'price' => 379,
+			),
+		);
+	}
+
+	/**
+	 * Pro tab.
+	 *
+	 * @return void
+	 */
+	private static function render_pro() {
+		$buy = self::pro_url();
 		?>
 		<section class="ow-sale">
 			<div class="ow-sale-main">
-				<h2><?php esc_html_e( 'PulseWarden Pro', 'pulsewarden' ); ?></h2>
-				<p><?php esc_html_e( 'Hear about problems on your phone within minutes, and see what changed on the site right before.', 'pulsewarden' ); ?></p>
-				<ul class="ow-points">
-					<?php foreach ( $points as $point ) : ?>
-						<li><?php echo esc_html( $point ); ?></li>
+				<h2><?php esc_html_e( 'Hear about problems first, and see why', 'pulsewarden' ); ?></h2>
+				<p><?php esc_html_e( 'PulseWarden Pro sends alerts to your phone within minutes and shows what changed on the site right before a problem started, so you fix it before customers notice.', 'pulsewarden' ); ?></p>
+				<div class="pw-pro-grid">
+					<?php foreach ( self::pro_features() as $feature ) : ?>
+						<div class="pw-pro-card">
+							<h3><?php echo esc_html( $feature['title'] ); ?></h3>
+							<p><?php echo esc_html( $feature['text'] ); ?></p>
+						</div>
 					<?php endforeach; ?>
-				</ul>
+				</div>
 			</div>
 			<div class="ow-sale-aside">
 				<span class="ow-pro-badge"><?php esc_html_e( 'Pro', 'pulsewarden' ); ?></span>
 				<h3 style="margin-top:14px"><?php esc_html_e( 'A separate add-on', 'pulsewarden' ); ?></h3>
-				<p><?php esc_html_e( 'Everything you use today stays free, with no limits. Pro adds the features on the left.', 'pulsewarden' ); ?></p>
+				<p><?php esc_html_e( 'Everything you use today stays free, with no limits. Pro is installed next to it and adds the features on this page.', 'pulsewarden' ); ?></p>
 				<?php if ( '' === $buy ) : ?>
 					<p><strong><?php esc_html_e( 'Coming soon.', 'pulsewarden' ); ?></strong></p>
 				<?php else : ?>
-					<a class="button ow-btn-gold" href="<?php echo esc_url( $buy ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'See plans', 'pulsewarden' ); ?></a>
+					<a class="button ow-btn-gold" href="#pw-plans"><?php esc_html_e( 'See plans', 'pulsewarden' ); ?></a>
 				<?php endif; ?>
 			</div>
 		</section>
+
+		<?php if ( '' !== $buy ) : ?>
+			<div id="pw-plans" class="ow-pricing">
+				<?php foreach ( self::pro_plans() as $sites => $plan ) : ?>
+					<div class="ow-plan<?php echo 5 === $sites ? ' is-featured' : ''; ?>">
+						<?php if ( 5 === $sites ) : ?>
+							<span class="ow-plan-flag"><?php esc_html_e( 'Best value', 'pulsewarden' ); ?></span>
+						<?php endif; ?>
+						<h3><?php echo esc_html( $plan['name'] ); ?></h3>
+						<p class="ow-plan-for"><?php echo esc_html( $plan['for'] ); ?></p>
+						<div class="ow-price"><strong><?php echo esc_html( '$' . $plan['price'] ); ?></strong><span><?php esc_html_e( '/ year', 'pulsewarden' ); ?></span></div>
+						<p class="ow-per">
+							<?php
+							/* translators: %s: price per store per year */
+							echo esc_html( 1 === $sites ? __( 'Everything in Pro', 'pulsewarden' ) : sprintf( __( 'Only $%s per store', 'pulsewarden' ), number_format_i18n( $plan['price'] / $sites, 2 ) ) );
+							?>
+						</p>
+						<ul class="ow-points">
+							<li><?php esc_html_e( 'Customer confirmation', 'pulsewarden' ); ?></li>
+							<li><?php esc_html_e( 'Auto cancel', 'pulsewarden' ); ?></li>
+							<li><?php esc_html_e( 'Report, CSV and alerts', 'pulsewarden' ); ?></li>
+							<li><?php echo esc_html( 1 === $sites ? __( 'Email support', 'pulsewarden' ) : __( 'Priority email support', 'pulsewarden' ) ); ?></li>
+						</ul>
+						<a class="button <?php echo 5 === $sites ? 'ow-btn-gold' : 'pulsewarden-btn'; ?>" href="<?php echo esc_url( trailingslashit( $buy ) . 'licenses/' . $sites . '/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Pro', 'pulsewarden' ); ?></a>
+					</div>
+				<?php endforeach; ?>
+			</div>
+			<p class="ow-guarantee"><?php esc_html_e( '14-day money back guarantee. Secure checkout by Freemius.', 'pulsewarden' ); ?></p>
+		<?php endif; ?>
 		<?php
 	}
 }
