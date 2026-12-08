@@ -753,9 +753,9 @@ class PulseWarden_Admin {
 							?>
 						</p>
 						<ul class="ow-points">
-							<li><?php esc_html_e( 'Customer confirmation', 'pulsewarden' ); ?></li>
-							<li><?php esc_html_e( 'Auto cancel', 'pulsewarden' ); ?></li>
-							<li><?php esc_html_e( 'Report, CSV and alerts', 'pulsewarden' ); ?></li>
+							<li><?php esc_html_e( 'Slack, Discord and Telegram alerts', 'pulsewarden' ); ?></li>
+							<li><?php esc_html_e( 'Change log', 'pulsewarden' ); ?></li>
+							<li><?php esc_html_e( 'Weekly health report', 'pulsewarden' ); ?></li>
 							<li><?php echo esc_html( 1 === $sites ? __( 'Email support', 'pulsewarden' ) : __( 'Priority email support', 'pulsewarden' ) ); ?></li>
 						</ul>
 						<a class="button <?php echo 5 === $sites ? 'ow-btn-gold' : 'pulsewarden-btn'; ?>" href="<?php echo esc_url( trailingslashit( $buy ) . 'licenses/' . $sites . '/' ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Get Pro', 'pulsewarden' ); ?></a>
